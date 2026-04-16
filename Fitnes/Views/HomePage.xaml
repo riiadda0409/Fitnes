@@ -1,0 +1,80 @@
+﻿<Page x:Class="Fitnes.Views.HomePage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="HomePage">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <Grid Margin="20">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <TextBlock Text="Операції рецепції"
+                       Style="{StaticResource HeaderStyle}"/>
+
+            <WrapPanel Grid.Row="1" ItemWidth="420" Orientation="Horizontal">
+                <GroupBox Margin="0,0,12,12"
+                          Width="400"
+                          MinWidth="360"
+                          Header="Реєстрація клієнта та продаж абонемента">
+                    <StackPanel Margin="15">
+                    <TextBlock Text="ПІБ клієнта"/>
+                    <TextBox Text="{Binding NewClientFullName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                    <TextBlock Text="Телефон"/>
+                    <TextBox Text="{Binding NewClientPhone, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                    <TextBlock Text="Дата народження"/>
+                    <DatePicker SelectedDate="{Binding NewClientBirthDate, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                    <TextBlock Text="Абонемент"/>
+                    <ComboBox ItemsSource="{Binding Plans}"
+                              DisplayMemberPath="Name"
+                              SelectedItem="{Binding SelectedPlan, Mode=TwoWay}"/>
+                    <Button x:Name="BtnSaveClient" Content="Зареєструвати клієнта" Click="BtnSaveClient_Click"/>
+                    <Button x:Name="BtnOpenClientBase"
+                            Content="Відкрити в базі клієнтів"
+                            Click="BtnOpenClientBase_Click"/>
+                    </StackPanel>
+                </GroupBox>
+
+                <StackPanel Width="400" MinWidth="360">
+                    <GroupBox Header="Чекін клієнта" Margin="0,0,0,12">
+                    <StackPanel Margin="15">
+                        <TextBlock Text="Пошук за ПІБ або телефоном"/>
+                        <TextBox Text="{Binding SearchQuery, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                        <Button Content="Виконати чекін" Click="BtnCheckIn_Click"/>
+                        <TextBlock Margin="0,15,0,0" TextWrapping="Wrap" Text="{Binding CheckInResult}"/>
+                    </StackPanel>
+                    </GroupBox>
+
+                    <GroupBox Header="Запис до персонального тренера">
+                    <StackPanel Margin="15">
+                        <TextBlock Text="Клієнт"/>
+                        <ComboBox ItemsSource="{Binding Clients}"
+                                  DisplayMemberPath="FullName"
+                                  SelectedItem="{Binding SelectedClientForSession, Mode=TwoWay}"/>
+                        <TextBlock Text="Тренер"/>
+                        <ComboBox ItemsSource="{Binding Trainers}"
+                                  DisplayMemberPath="FullName"
+                                  SelectedItem="{Binding SelectedTrainer, Mode=TwoWay}"/>
+                        <TextBlock Text="Дата"/>
+                        <DatePicker SelectedDate="{Binding SessionDate, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                        <TextBlock Text="Час"/>
+                        <ComboBox ItemsSource="{Binding SessionTimes}"
+                                  SelectedItem="{Binding SelectedSessionTime, Mode=TwoWay}"/>
+                        <Button Content="Записати на тренування" Click="BtnScheduleSession_Click"/>
+                    </StackPanel>
+                    </GroupBox>
+                </StackPanel>
+            </WrapPanel>
+
+            <Border Grid.Row="2"
+                    Margin="0,10,0,0"
+                    Padding="16"
+                    Background="{StaticResource SportWhite}"
+                    CornerRadius="18">
+                <TextBlock Text="Сторінка адаптується до ширини вікна: блоки рецепції переносяться, а дії залишаються читабельними."
+                           TextWrapping="Wrap"/>
+            </Border>
+        </Grid>
+    </ScrollViewer>
+</Page>

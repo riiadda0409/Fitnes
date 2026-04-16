@@ -1,0 +1,49 @@
+﻿<Window x:Class="Fitnes.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="{DynamicResource AppTitle}" 
+        Height="500" Width="850" 
+        MinHeight="450" MinWidth="700"
+        Background="{StaticResource SportBackground}">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Background="{StaticResource SportGraphite}" Padding="15">
+            <TextBlock Text="{DynamicResource AppTitle}" Foreground="{StaticResource SportPink}" FontSize="22" FontWeight="Bold"/>
+        </Border>
+
+        <DockPanel Grid.Row="1" LastChildFill="True">
+            <Border DockPanel.Dock="Left" Width="230" Background="{StaticResource SportGraphite}" Padding="12">
+                <StackPanel>
+                    <TextBlock Text="НАВІГАЦІЯ"
+                               FontSize="16"
+                               FontWeight="Bold"
+                               Margin="0,20,0,15"
+                               HorizontalAlignment="Center"
+                               Foreground="{StaticResource SportWhite}"/>
+
+                    <TextBlock Text="Щоденна робота" Foreground="{StaticResource SportWhite}" Margin="10,0,10,8"/>
+                    <Button x:Name="BtnMenuHome" Content="{DynamicResource MenuHome}" Margin="10,5" Click="BtnMenuHome_Click"/>
+                    <Button x:Name="BtnMenuClients" Content="{DynamicResource MenuClients}" Margin="10,5" Click="BtnMenuClients_Click"/>
+
+                    <TextBlock Text="Аналітика та керування" Foreground="{StaticResource SportWhite}" Margin="10,18,10,8"/>
+                    <Button x:Name="BtnMenuStats" Content="{DynamicResource MenuStats}" Margin="10,5" Click="BtnMenuStats_Click"/>
+                    <Button x:Name="BtnMenuSettings" Content="{DynamicResource MenuSettings}" Margin="10,5" Click="BtnMenuSettings_Click"/>
+                </StackPanel>
+            </Border>
+
+            <Frame x:Name="MainFrame" NavigationUIVisibility="Hidden" Margin="10"/>
+        </DockPanel>
+
+        <StatusBar Grid.Row="2" Background="{StaticResource SportWhite}" Padding="5">
+            <StatusBarItem>
+                <TextBlock Text="{DynamicResource StatusReady}" Foreground="{StaticResource SportGraphite}"/>
+            </StatusBarItem>
+        </StatusBar>
+    </Grid>
+</Window>

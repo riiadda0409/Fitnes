@@ -1,0 +1,12 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <sys:String x:Key="AppTitle" xmlns:sys="clr-namespace:System;assembly=mscorlib">Fitness Center</sys:String>
+    <sys:String x:Key="MenuHome" xmlns:sys="clr-namespace:System;assembly=mscorlib">Reception</sys:String>
+    <sys:String x:Key="MenuClients" xmlns:sys="clr-namespace:System;assembly=mscorlib">Client Base</sys:String>
+    <sys:String x:Key="MenuStats" xmlns:sys="clr-namespace:System;assembly=mscorlib">Statistics</sys:String>
+    <sys:String x:Key="MenuSettings" xmlns:sys="clr-namespace:System;assembly=mscorlib">Management</sys:String>
+    <sys:String x:Key="StatusReady" xmlns:sys="clr-namespace:System;assembly=mscorlib">System is active</sys:String>
+    <sys:String x:Key="HomeTitle" xmlns:sys="clr-namespace:System;assembly=mscorlib">Registration and check-in</sys:String>
+    <sys:String x:Key="SaveClient" xmlns:sys="clr-namespace:System;assembly=mscorlib">Save client</sys:String>
+    <sys:String x:Key="CheckIn" xmlns:sys="clr-namespace:System;assembly=mscorlib">Check-in</sys:String>
+</ResourceDictionary>
